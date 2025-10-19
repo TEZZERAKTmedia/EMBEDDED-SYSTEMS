@@ -1,0 +1,161 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#include <math.h>
+#include <time.h>
+#include <signal.h>
+#include <stdarg.h>
+#include <errno.j>
+
+// ------------ Example use of varargs ---------------
+
+void myPrint(const char *fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    vprint(fmt, args);
+    va_end(args);
+}
+
+// --------------- Example of signal handlers -------------
+
+void sigHandler(int sig) {
+    printf("Caught signal %d, exiting...\n", sig);
+    exit(0);
+}
+
+int main() {
+    printf("====== C Standard Library =======");
+
+    //---------- <stdio.h> ------------
+    printf([stdio.h] Writing to a file...\n);
+    FILE *f = fopen("demo.txt", "w");
+    if (!f) { perror("fopen"); return 1; }
+    fprint(f, "Hello, file I/O!\n")
+}
+
+
+
+1.) Input/Output (I/O)
+
+- Headers <stdio.h?
+
+- Functions:
+
+    - fopen,fclose -> open and close files
+
+    - fread, fwrite -> binary file reading/writing
+
+    - fprintf, fscanf -> formatted file I/O
+
+    - printf, scanf -> console I/O
+
+    - fseek, ftell, rewind -> file position control
+
+    - putchar, getchar, puts, gets(unsafe use fgets instead)
+
+
+2.) Memory and Management
+
+- Headers <stdlib.h>
+
+- Functions:
+
+    - malloc, calloc, realloc -> 
+      dynamic allocation
+
+    - free -> free memory
+
+    - exit, abort -> program termination
+
+
+3.) Strings & Memory Blocks
+
+- Headers <string.h>
+
+- Functions:
+
+    - strlen, strcpy, strncpy -> string length/copy
+
+    - strcat, strncat -> string concatentation
+
+    - strcmp, strncmp, memmove -> raw memory options
+
+    - memset, memcpy, memmove -> raw memory operations
+
+    - strchr, strstr -> searching in strings
+
+
+4.) Character Handling 
+
+- Headers <ctype.h>
+
+- Functions:
+
+   - isalpha, isdigit, isspace, isupper, islower
+   
+   - toupper, tolower
+
+
+5.) Math
+
+- Headers <math.h>
+
+- Functions:
+
+    - sin, cos, tan
+
+    - sqrt, pow, exp, log
+
+    - fabs, ceil, floor
+
+
+6.) Time and Date
+
+- Headers <time.h>
+
+- Functions: 
+
+    - time, localtime, gmtime
+
+    - strftime -> format dates
+
+    - clock -> measure CPU time
+
+
+7.) Utility and System Helpers
+
+- Headers <stdlib.h> <errno.h>
+
+- Functions: 
+
+    - system -> run shell command
+
+    - rand, srand -> random numbers
+
+    - atoi, atof, strtol -> string to numbers
+
+    - perror -> print error message
+
+
+8.) Signals & Errors 
+
+- Headers <signal.h> <errno.h>
+
+- Functions:
+
+    - signal -> handle interrupts like CTRL+C
+
+    - errno variable -> checks last error
+
+
+9.)  Varaible Arguements
+
+- Headers <stdarg.h>
+
+- Functions: 
+
+    - va_start, va_arg, va_end -> make your own printf-style functions
+
+
+
